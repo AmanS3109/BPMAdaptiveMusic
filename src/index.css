@@ -1,0 +1,499 @@
+@import "tailwindcss";
+
+/* ==============================
+   THEME VARIABLES
+   ============================== */
+
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-toolbar: rgba(15, 23, 42, 0.92);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #4f7df5;
+  --accent-glow: rgba(79, 125, 245, 0.18);
+  --accent-line: #4f7df5;
+  --border: rgba(148, 163, 184, 0.1);
+  --notification-bg: rgba(34, 197, 94, 0.15);
+  --notification-border: rgba(34, 197, 94, 0.4);
+  --notification-text: #4ade80;
+  --statusbar-bg: rgba(15, 23, 42, 0.9);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.2);
+  --scrollbar-thumb-hover: rgba(148, 163, 184, 0.4);
+  --btn-lofi-bg: #f472b6;
+  --btn-lofi-hover: #ec4899;
+  --btn-lofi-text: #fff;
+  --btn-bpm-border: #94a3b8;
+  --btn-bpm-hover-bg: rgba(79, 125, 245, 0.12);
+  --stat-strong: #f1f5f9;
+}
+
+[data-theme="light"] {
+  --bg-primary: #fefefe;
+  --bg-secondary: #f1f5f9;
+  --bg-toolbar: rgba(255, 255, 255, 0.92);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent: #4f7df5;
+  --accent-glow: rgba(79, 125, 245, 0.12);
+  --accent-line: #4f7df5;
+  --border: rgba(15, 23, 42, 0.08);
+  --notification-bg: rgba(34, 197, 94, 0.1);
+  --notification-border: rgba(34, 197, 94, 0.3);
+  --notification-text: #16a34a;
+  --statusbar-bg: rgba(241, 245, 249, 0.95);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.15);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.3);
+  --btn-lofi-bg: #f472b6;
+  --btn-lofi-hover: #ec4899;
+  --btn-lofi-text: #fff;
+  --btn-bpm-border: #cbd5e1;
+  --btn-bpm-hover-bg: rgba(79, 125, 245, 0.08);
+  --stat-strong: #0f172a;
+}
+
+/* ==============================
+   BASE STYLES
+   ============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ==============================
+   APP CONTAINER
+   ============================== */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+}
+
+/* ==============================
+   STATS BAR (replaces old toolbar)
+   ============================== */
+
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: var(--bg-toolbar);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+  z-index: 10;
+  min-height: 48px;
+  gap: 12px;
+}
+
+.stats-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  -webkit-app-region: no-drag;
+}
+
+.stat-item {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-item strong {
+  color: var(--stat-strong);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.stat-bpm strong {
+  letter-spacing: -0.01em;
+}
+
+.stats-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+/* ==============================
+   MOOD BAR
+   ============================== */
+
+.mood-bar {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s ease;
+  z-index: 5;
+}
+
+.mood-accent-line {
+  height: 3px;
+  width: 100%;
+  transition: background 0.5s ease;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+}
+
+.mood-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  font-size: 13px;
+  animation: fadeIn 0.3s ease;
+}
+
+.mood-emoji {
+  font-size: 16px;
+}
+
+.mood-label {
+  font-weight: 600;
+  transition: color 0.4s ease;
+}
+
+.mood-description {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.mood-lock-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: auto;
+  opacity: 0.6;
+  padding: 2px 6px;
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.mood-lock-btn:hover {
+  opacity: 1;
+  background: var(--bg-secondary);
+}
+
+.mood-lock-btn.locked {
+  opacity: 1;
+  background: var(--accent-glow);
+  border-color: var(--accent);
+}
+
+/* ==============================
+   TOOLBAR BUTTONS (Open, Save, Theme)
+   ============================== */
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.toolbar-btn:hover {
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+.toolbar-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==============================
+   PLAY BPM BUTTON
+   ============================== */
+
+.btn-play-bpm {
+  display: flex;
+  align-items: center;
+  padding: 6px 16px;
+  border: 1.5px solid var(--btn-bpm-border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-play-bpm:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--btn-bpm-hover-bg);
+}
+
+.btn-play-bpm.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.btn-play-bpm:active {
+  transform: scale(0.96);
+}
+
+/* ==============================
+   LOFI GIRL BUTTON
+   ============================== */
+
+.btn-lofi {
+  display: flex;
+  align-items: center;
+  padding: 6px 18px;
+  border: none;
+  background: var(--btn-lofi-bg);
+  color: var(--btn-lofi-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(244, 114, 182, 0.35);
+}
+
+.btn-lofi:hover {
+  background: var(--btn-lofi-hover);
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-lofi.playing {
+  background: var(--btn-lofi-hover);
+  animation: lofi-pulse 2s ease-in-out infinite;
+}
+
+.btn-lofi:active {
+  transform: scale(0.96) translateY(0);
+}
+
+@keyframes lofi-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 2px 20px rgba(236, 72, 153, 0.55);
+  }
+}
+
+/* ==============================
+   THEME TOGGLE
+   ============================== */
+
+.theme-toggle {
+  font-size: 16px;
+  padding: 6px 8px;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg);
+}
+
+/* ==============================
+   EDITOR
+   ============================== */
+
+.editor-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.editor {
+  width: 100%;
+  height: 100%;
+  padding: 32px 48px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  caret-color: var(--accent);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.editor::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.editor::-webkit-scrollbar {
+  width: 8px;
+}
+
+.editor::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.editor::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+.editor::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ==============================
+   YOUTUBE EMBED
+   ============================== */
+
+.youtube-embed {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  z-index: 20;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+  animation: embed-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.youtube-embed iframe {
+  display: block;
+  border-radius: 12px;
+}
+
+@keyframes embed-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==============================
+   STATUS BAR
+   ============================== */
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 20px;
+  background: var(--statusbar-bg);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.4s ease;
+}
+
+.status-music {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 500;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ==============================
+   NOTIFICATION
+   ============================== */
+
+.notification {
+  position: fixed;
+  bottom: 48px;
+  right: 20px;
+  padding: 10px 20px;
+  background: var(--notification-bg);
+  border: 1px solid var(--notification-border);
+  color: var(--notification-text);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 10px;
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  animation: slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(30px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   SELECTION HIGHLIGHT
+   ============================== */
+
+::selection {
+  background: var(--accent-glow);
+  color: var(--text-primary);
+}
